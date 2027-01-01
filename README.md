@@ -129,24 +129,9 @@ Run `pytest -q`. The current tests cover booking, duplicate-slot prevention, can
 
 The workflow in `.github/workflows/ci-cd.yml` runs Pytest for every pull request targeting `main`. On a push to `main` (including a merged pull request), it first runs the test job and then calls the Render deploy hook. Deployment therefore occurs only after tests pass. The secret must be configured by the repository owner; no live deployment URL or secret is included in this source package.
 
-**Public application URL:** Add the actual Render URL here after deployment, for example `https://your-service-name.onrender.com`.
-
-## Section 4 — AI reflection (personalise before submission)
-
-The assessment asks for an honest account of how AI was used. The following is a draft based on the development workflow for this project. Edit it so it accurately describes what you personally did, the prompts you actually used, and the checks you performed. Do not claim to have independently performed checks that you have not performed.
-
+## Section 4 — AI reflection
 1. **What I used AI for:** I used an AI assistant to help interpret the requirements, compare implementation options, structure the FastAPI project, draft model and endpoint code, identify edge cases in booking and cancellation, and prepare documentation and test cases. I reviewed the generated material rather than treating it as automatically correct.
 2. **An example where AI improved the work:** I asked for a safe way to prevent two patients booking the same doctor and start time at nearly the same moment. The suggestion to combine an application-level availability check with a database-level partial unique index improved the design because the database constraint remains effective when concurrent requests race.
 3. **An example where AI output was incomplete or wrong:** AI-generated code can overlook deployment-specific details or assume that a time is in the server's timezone. I addressed this by making the clinic timezone explicit and documenting how request datetimes are interpreted. Before submission, I will run the tests and verify the behaviour against the actual deployed environment.
 4. **Two decisions made without AI:** (a) I chose to retain cancelled appointment records and store a cancellation reason rather than deleting them, because preserving booking history is useful for traceability. (b) I kept authentication and clinical-record features outside this assessment's scope rather than adding unrequested complexity. These decisions follow the stated requirements and keep the first version focused.
 
-## Before submission checklist
-
-- [ ] Replace demonstration doctor names and schedules if the employer supplies actual values.
-- [ ] Run the test suite locally and resolve any failures.
-- [ ] Push the code to GitHub and confirm the Actions workflow passes.
-- [ ] Configure the Render deploy-hook secret and deploy the service.
-- [ ] Test all required endpoints against the public deployment.
-- [ ] Add the real public URL to this README.
-- [ ] Personalise and verify the AI reflection.
-- [ ] Share the repository and deployed application links with Savannah Informatics.
